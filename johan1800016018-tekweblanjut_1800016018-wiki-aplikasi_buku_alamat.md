@@ -51,6 +51,11 @@ Untuk mengintegrasikan MD kedalam project Angular tulis perintah berikut ini:** 
 
 
 
+2. Memasukkan komponen desain pada app.component.html
+kemudian hapus semua text yang ada di dalam app.component.html, dan tulis kode berikut ini.
+
+
+
 
 
 
