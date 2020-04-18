@@ -1,4 +1,4 @@
-## **# Aplikasi Buku Alamat**
+**## Aplikasi Buku ALamat**
 
 kita akkan membuat aplikasi buku alamat dengan mengunakan angular, jika ada pertanyaan kenapa angular ?
 Angular adalah framework berbasis NodeJS untuk membangun sistem berorientasi klien yang dibuat oleh Google. Aplikasi yang dibuat menggunakan angular dapat di deploy ke berbagai macam perangkat (cross platform). Aplikasi yang dibuat menggunakan Angular dapat di distribusikan melalui website , Aplikasi Ekstensi Chrome, mobile (Android, iOS), dan juga desktop (Linux, Mac, Windows). _(sumber:http://labs.ruang-ekspresi.id/materi/codestory-buku-alamat-angular-codeigniter/#0)_
@@ -197,6 +197,30 @@ Keempat, menambahkan fungsi **konfirmasi()** pada **dialog-konfirmasi/dialog-kon
 ![image](https://user-images.githubusercontent.com/62320775/79481368-9769b580-8039-11ea-9b19-c828625e74aa.png)
 
 Kondisional** if(result == 'true')** pada tahap 4 adalah untuk mengeksekusi jika pengguna menyetujui konfirmasi penghapusan. Jika variabel result bernilai true maka hal itu berarti pengguna menyetujui penghapusan data. Buka console (Ctrl+Shift+i) pada browser untuk memastikan bahwa semua berjalan benar. Jika terdapat output Menghapus data saat tombol YA, Hapus! maka semua benar-benar sudah benar.
+
+**9. Membuat Dialog Edit Data**
+Dialog edit data para prinsipnya sama dengan dialog membuat data baru. Oleh sebab itu kita akan memanfaatkan desain UI membuat data baru untuk keperluan edit data. Langkah teknis untuk melakukan hal tersebut akan kita bahas secara spesifik pada bagian edit data. Oleh sebab itu, menu EDIT pada list alamat akan kita kerjakan pada tahap selanjutnya.
+kemudian tambahkan fungsi **editAlamat(data)** , masukan kode berikut ini
+
+![image](https://user-images.githubusercontent.com/62320775/79630143-174a6980-8179-11ea-8346-6270e516ca08.png)
+
+**19.  Komunikasi Angular dengan Server**
+Angular merupakan framework yang berorientasi pada perangkat klien seperti browser. Aplikasi angular dapat berjalan tanpa server, meskipun dapat juga berjalan pada server. Namun jika aplikasi yang kita buat memerlukan kemampuan untuk penyimpanan data secara online maka data-data tersebut harus tersedia pada server.
+
+Angular menyediakan modul agar aplikasi dapat berkomunikasi dengan server melalui HTTP. Kali ini kita akan membuat koneksi sederhana antara aplikasi Angular dengan server yang akan kita buat menggunakan PHP
+
+**11. Membuat API Dengan KodeIgniter**
+Pada tahap ini saya asumsikan Anda sudah memiliki Apache web service. Jika aplikasi tersebut belum terpasang pada perangkat Anda maka Anda dapat menggunakan aplikasi XAMPP yang dapat membantu Anda membuat web service dengan mudah. Bacalah panduan https://www.niagahoster.co.id/blog/cara-instal-xampp/ jika membutuhkan.
+
+API (Application Programming Interface) ini digunakan untuk media komunikasi antara aplikasi Angular dengan database. Hal ini dilakukan karena Angular tidak dapat berkomunikasi secara langsung dengan SQL database yang ada pada server. API bertugas untuk mengambil, menyimpan, memperbarui, atau menghapus data dari database jika ada permintaan dari aplikasi angular untuk kemudian memberikan respon kepada aplikasi Angular tentang permintaan yang dikirim. (Lihat skema aplikasi pada bagian awal)
+
+- **Instalasi Codeigniter**
+kita akan menggunakan API dari KodeIgniter. hal ini dipilih karena untuk memangkas beberapa proses yang harus dibangun jika menggunakan PHP yang dibangun dari awal. sebelumnya anda harus memiliki XAMPP. kemdudian instal aplikasi kodeIgniter anda dapat mendownloadnya disini https://github.com/faridsurya/restapi_codeigniter3. ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP, ubah nama folder ekstraksi menjadi** rest-api**
+
+
+
+
+
 
 
 
