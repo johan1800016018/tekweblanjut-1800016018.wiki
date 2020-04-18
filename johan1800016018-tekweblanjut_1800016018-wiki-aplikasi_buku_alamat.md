@@ -215,7 +215,134 @@ Pada tahap ini saya asumsikan Anda sudah memiliki Apache web service. Jika aplik
 API (Application Programming Interface) ini digunakan untuk media komunikasi antara aplikasi Angular dengan database. Hal ini dilakukan karena Angular tidak dapat berkomunikasi secara langsung dengan SQL database yang ada pada server. API bertugas untuk mengambil, menyimpan, memperbarui, atau menghapus data dari database jika ada permintaan dari aplikasi angular untuk kemudian memberikan respon kepada aplikasi Angular tentang permintaan yang dikirim. (Lihat skema aplikasi pada bagian awal)
 
 - **Instalasi Codeigniter**
-kita akan menggunakan API dari KodeIgniter. hal ini dipilih karena untuk memangkas beberapa proses yang harus dibangun jika menggunakan PHP yang dibangun dari awal. sebelumnya anda harus memiliki XAMPP. kemdudian instal aplikasi kodeIgniter anda dapat mendownloadnya disini https://github.com/faridsurya/restapi_codeigniter3. ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP, ubah nama folder ekstraksi menjadi** rest-api**
+kita akan menggunakan API dari KodeIgniter. hal ini dipilih karena untuk memangkas beberapa proses yang harus dibangun jika menggunakan PHP yang dibangun dari awal. sebelumnya anda harus memiliki XAMPP. kemdudian instal aplikasi kodeIgniter anda dapat mendownloadnya disini https://github.com/faridsurya/restapi_codeigniter3. ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP, ubah nama folder ekstraksi menjadi** rest-api** pastikan isi folder rest-api seperti ini
+
+![image](https://user-images.githubusercontent.com/62320775/79630518-267ee680-817c-11ea-8214-217006a1eec1.png)
+
+**- Kemudian Menatur Koneksi HTTP Angular**
+Sekarang kita tinggalkan dulu aplikasi API Codeigniter. Kita akan membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Ikuti langkah berikut untuk melakukan pengaturan koneksi HTTP pada angular.
+
+Pertama, kita perlu untuk memasang modul HTTP pada **app.module.ts** seperti tampak pada kode berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79630562-8e353180-817c-11ea-868c-101ce813a11f.png)
+
+kemudian membuat **api.service.ts** dengan menjalankan perintah berikut ini di terminal.
+
+![image](https://user-images.githubusercontent.com/62320775/79630603-f1bf5f00-817c-11ea-9b08-24f75927ad9a.png)
+
+Perintah ng g service api akan menciptakan dua file yaitu **api.service.spec.ts** dan **api.service.ts.** Tuliskan kode berikut ini pada file a**pi.service.ts.**
+
+![image](https://user-images.githubusercontent.com/62320775/79630652-4d89e800-817d-11ea-8ebd-3a6fafb5d608.png)
+
+Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tambahkan kode berikut ini pada file app.component.ts.
+
+![image](https://user-images.githubusercontent.com/62320775/79630682-92ae1a00-817d-11ea-8697-c8d9560fc6f6.png)
+
+Terdapat tiga bagian kode yang harus ditambahkan pada file **app.component.ts**. Kode **this.getData()** akan dieksekusi ketika halaman tersebut ditampilkan. Kode **this.getData() ** akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server **http://localhost/rest-api/index.php/api/status**.
+
+![cek status](https://user-images.githubusercontent.com/62320775/79630710-d56ff200-817d-11ea-997b-ee744bb2e592.JPG)
+
+jika status sudah menunjukan 'OK' maka permintaan data dari aplikasi angular sudah berjalan dengan baik dan memperoleh response dari server sesuai dengan yang diharapkan.
+
+**12. Menampilkan Data Server**
+Pada tahap ini kita akan menampilkan data yang bersumber dari server dan menampilkannya pada aplikasi angular. Ikuti langkah berikut.
+
+**Menyediakan Data pada API**
+Kita kembali pada aplikasi API Codeigniter. Skenario pada penyediaan data ini adalah sebagai berikut:
+
+- Buka aplikasi Phpmyadmin melalui browser dengan alamat **localhost/phpmyadmin**. Buatlah database baru dengan nama **buku_alamat.**
+
+![database tabel](https://user-images.githubusercontent.com/62320775/79630805-b58cfe00-817e-11ea-8f94-25975778cd78.JPG)
+
+Buatlah data sample dengan mengeksekusi kode sql berikut ini:
+**INSERT INTO `alamat` (`id`, `nama`, `hp`, `email`, `alamat`, `kota`, `pr.com', 'Jl. Kenangan No. 66 Umbulharjo', 'Yogyakarta', 'DIY','23456');opinsi`,`kodepos`) VALUES (NULL, 'johan', '0868393826', 'johanefendi@gmail**
+
+Setelah itu, kita perlu menyediakan Data pada API Codeigniter agar API yang kita buat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada **application/config/database.php** dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat pada langkah pertama tadi.
+
+![image](https://user-images.githubusercontent.com/62320775/79630894-55e32280-817f-11ea-8be6-57212c0a2a8f.png)
+
+Berikutnya buka file **application/controllers/Api.php** yang ada pada aplikasi API Codeigniter.
+
+![image](https://user-images.githubusercontent.com/62320775/79630940-b96d5000-817f-11ea-84a9-8eeeb7e957ae.png)
+
+Kode diatas merupakan contoh API yang siap kita gunakan. Nama fungsi setelah tanda underscore (_) adalah metode transmisi data via HTTP. Misalnya data_get() maka itu berarti fungsi tersebut dapat diakses melalui url http://localhost/rest-api/index.php/api/data dengan metode GET. Segmen api merupakan nama file pada controller (Api.php) dan segmen data adalah nama fungsi pada class Api. Pola yang sama berlaku untuk metode HTTP POST, PUT, dan DELETE.
+
+**Menampilkan Data pada Aplikasi Angular**
+Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar alamat yang sudah kita buat sebelumnya di aplikasi Angular. Ikuti langkah berikut:
+
+Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79630988-0a7d4400-8180-11ea-8091-2af74415fcd4.png)
+
+Jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+
+![cek](https://user-images.githubusercontent.com/62320775/79631015-34366b00-8180-11ea-8968-ac0f6f6d6c17.JPG)
+
+Gambar di atas adalah respon data yang dihasilkan oleh fungsi **getData().** Selanjutnya, kita akan tampilkan hasil tersebut pada User Interface daftar alamat yang sudah dibuat sebelumnya.
+
+**Ketiga**, update file **app.component.html** sehingga seperti pada kode berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79631063-9becb600-8180-11ea-8474-cbd40cd5fb73.png)
+
+Kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server. Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil pada list yang sudah dibuat
+
+![image](https://user-images.githubusercontent.com/62320775/79631078-c63e7380-8180-11ea-87e3-3985c90c003b.png)
+
+Gambar di atas merupakan contoh tampilan data yang berhasil diambil dari server.
+
+**12. Menambah Data Baru**
+Sekarang kita akan memanfaatkan desain UI dialog tambah data baru untuk menyimpan data ke database. Ikuti langkah berikut:
+
+Pertama, buka kembali file api.service.ts dan sesuaikan kode sehingga menjadi seperti dibawah ini
+
+![image](https://user-images.githubusercontent.com/62320775/79631115-174e6780-8181-11ea-8d37-747914858a94.png)
+
+Fungsi simpan(data) akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi **data_post(**) pada **Class Api.php.**
+
+Kedua, buka file tambah-alamat.component.ts. Sesuaikan kode terhadap penambahan kode berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79631171-7dd38580-8181-11ea-8213-e51db899db9e.png)
+
+ApiService digunakan untuk mengakses service yang menghubungkan aplikasi Angular dengan API Codeigniter yang terapat pada server. MatDialogRef digunakan untuk menutup dialog setelah data berhasil disimpan oleh fungsi simpan(data).
+
+Parameter data pada fungsi simpan() diperoleh dari trigger tombol yang terdapat pada tambah-alamat.component.html. Parameter data tersebut merupakan objek yang berisi data-data formulir yang diisi oleh pengguna.
+
+Ketiga, buka file tambah-alamat.component.html dan sesuaikan sehigga kode menjadi seperti berikut ini:
+
+![image](https://user-images.githubusercontent.com/62320775/79631209-b5dac880-8181-11ea-9a64-bad6cdc282cb.png)
+
+Pada contoh ini, kita menggunakan [(ngModel)] untuk mengambil data input. Ada cara lain yakni menggunakan FormBuilder tapi hal itu akan kita gunakan untuk mengelola data dalam bentuk file (akan dibahas dalam cookbook lainnya).
+
+Trigger penyimpanan diletakkan pada tombol pada saat di klik yakni dengan menjalankan fungsi simpan(data).
+
+Keempat, tambahkan modul Form pada app.module.ts. Buka file tersebut dan sesuaikan kode dengan tambahan berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79631231-fc302780-8181-11ea-9026-65d52324f4b4.png)
+
+**Membuat List Daftar Alamat Otomatis Diperbarui**
+
+Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data, buka file app.component.ts dan sesuaikan kode menjadi seperti dibawah ini:
+
+![image](https://user-images.githubusercontent.com/62320775/79631243-21249a80-8182-11ea-8e87-6cc1ca2750b4.png)
+
+**16. Menampilkan Data**
+
+Tahap ini kita akan menampilkan detail data yang tersimpan. Pada tahap sebelumnya kita sudah membuat dialog untuk menampilkan data. Kita akan melakukan modifikasi kode agar data yang ditampilkan merupakan data yang sebenarnya. Ikuti langkah berikut:
+
+Pertama, sesuaiakan trigger pada tombol yang membuka dialog detail data pada file **app.component.html**
+
+![image](https://user-images.githubusercontent.com/62320775/79631283-63e67280-8182-11ea-9627-bc07e3098113.png)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
