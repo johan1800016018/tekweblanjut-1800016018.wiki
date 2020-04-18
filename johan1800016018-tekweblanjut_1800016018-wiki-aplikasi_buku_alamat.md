@@ -325,7 +325,7 @@ Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu 
 
 ![image](https://user-images.githubusercontent.com/62320775/79631243-21249a80-8182-11ea-8e87-6cc1ca2750b4.png)
 
-**16. Menampilkan Data**
+**13. Menampilkan Data**
 
 Tahap ini kita akan menampilkan detail data yang tersimpan. Pada tahap sebelumnya kita sudah membuat dialog untuk menampilkan data. Kita akan melakukan modifikasi kode agar data yang ditampilkan merupakan data yang sebenarnya. Ikuti langkah berikut:
 
