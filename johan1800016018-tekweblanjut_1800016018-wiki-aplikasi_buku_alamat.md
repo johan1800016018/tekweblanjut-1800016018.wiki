@@ -329,9 +329,76 @@ Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu 
 
 Tahap ini kita akan menampilkan detail data yang tersimpan. Pada tahap sebelumnya kita sudah membuat dialog untuk menampilkan data. Kita akan melakukan modifikasi kode agar data yang ditampilkan merupakan data yang sebenarnya. Ikuti langkah berikut:
 
-Pertama, sesuaiakan trigger pada tombol yang membuka dialog detail data pada file **app.component.html**
+**- Pertama**, sesuaiakan trigger pada tombol yang membuka dialog detail data pada file **app.component.html**
 
 ![image](https://user-images.githubusercontent.com/62320775/79631283-63e67280-8182-11ea-9627-bc07e3098113.png)
+
+Membuka detail alamat dieksekusi oleh perintah **(click)="detailAlamat(item)"**. Parameter item merupakan object yang didalamnya terdapat data-data alamat (nama, email, hp, dll).
+
+**- Kedua**, buka file **app.component.t**s dan sesuaikan kode dengan kode berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79688542-2adcf980-8279-11ea-8062-5dc5fbe8ec6e.png)
+
+Atribut **data:item** pada object **dialogRef** akan mengirimkan data item ke komponen dialog detail data.
+
+**-Ketiga**, buka file detail-alamat.component.ts dan sesuaikan kode menjadi seperti berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79688590-67105a00-8279-11ea-9cba-c8e90854b751.png)
+
+- kemudian buka **detail-alamat.component.html** dan sesuaikan kode menjadi seperti berikut ini:
+
+![image](https://user-images.githubusercontent.com/62320775/79688619-9a52e900-8279-11ea-9f54-61666eb1bc55.png)
+
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+**14. Memperbaharui Data**
+
+Untuk memperbarui data, kita akan menggunakan desain UI yang sama dengan fungsi penambahan data. Kita akan melakukan modifikasi pada file tambah-alamat.component.ts sehingga dapat berfungsi juga untuk melakukan pembaruan data. Lakukan langkah berikut:
+
+Pertama, buka file app.component.html dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)).
+
+![image](https://user-images.githubusercontent.com/62320775/79688675-f9186280-8279-11ea-9a1a-8650bf139cbf.png)
+
+- setelah itu, sesuaikan kode pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir menjadi seperti berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79688702-2d8c1e80-827a-11ea-8ccb-ab0b9260ed56.png)
+
+Parameter data akan dikirimkan ke dialog sebagai data masukan yang ditampilkan pada formulir. Proses ini mirip dengan prosedur untuk menampilkan detail data yang sudah dibahas pada bagian sebelum ini.
+
+- buka file tambah-alamat.component.ts masukan kode berikut sehingga menjadi seperti di bawah ini:
+
+![image](https://user-images.githubusercontent.com/62320775/79688740-78a63180-827a-11ea-8f83-c68b595a9965.png)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada. Sesuaikan kode pada app.component.ts menjadi seperti berikut ini:
+
+![image](https://user-images.githubusercontent.com/62320775/79688764-a8553980-827a-11ea-91b3-f18afdb022f7.png)
+
+Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membedakan fungsu tambah baru atau pembaruan data. Jika variabel data tidak memiliki atribut id maka berarti formulir tersebut adalah formulir baru. Oleh sebab itu perintah yang diberikan adalah perintah penambahan data baru.
+
+1**5. Menghapus Data**
+Untuk menambahka fungsi penghapusan data, kita perlu untuk melakukan modifikasi pada app.component.ts. masukan  kode sehigga menjadi seperti berikut:
+
+![image](https://user-images.githubusercontent.com/62320775/79688783-daff3200-827a-11ea-98ee-db643e6dd511.png)
+
+- kemudian isi perintah hapus pada tombol sudah dilengkapi dengan paramter id data.
+
+![image](https://user-images.githubusercontent.com/62320775/79688846-3d583280-827b-11ea-904d-c683a27e5a1a.png)
+
+16**.  Mendistribusikan Aplikasi ke Website**
+
+Semua fungsi CRUD pada aplikasi Angular sudah tersedia. Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Jalankan perintah berikut ini di cmd : **ng build --base-href ./**
+
+![image](https://user-images.githubusercontent.com/62320775/79688887-8dcf9000-827b-11ea-938a-3e6d3c8c156c.png)
+
+File-file di atas merupakan file hasil deployment Angular yang dapat dijalankan di berbagai lingkungan misalnya web, ekstensi Chrome, aplikasi desktop, maupun aplikasi mobile. Pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat **localhost/buku-alamat**. Itulah aplikasi Angular pertama Anda yang berhasil didistribusikan dalam web.
+
+![image](https://user-images.githubusercontent.com/62320775/79688909-b9527a80-827b-11ea-834e-3a00cf3be5c8.png)
+
+File yang berada dalam folder dist tersebut dapat juga Anda taruh pada hosting web sehingga dapat diakses melalui internet.
+
+17. Kemudian upload project di github
+setelah project selesai upload file dengan bantuan Git bash here, caranya sebagai berikut ini Ini adalah langkah - langkah untuk upload folder projek yang telah kita buat sebelumnya :
+
 
 
 
