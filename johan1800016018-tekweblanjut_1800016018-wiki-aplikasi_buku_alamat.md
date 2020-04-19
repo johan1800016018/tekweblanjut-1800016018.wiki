@@ -399,6 +399,21 @@ File yang berada dalam folder dist tersebut dapat juga Anda taruh pada hosting w
 17. Kemudian upload project di github
 setelah project selesai upload file dengan bantuan Git bash here, caranya sebagai berikut ini Ini adalah langkah - langkah untuk upload folder projek yang telah kita buat sebelumnya :
 
+* **git init**
+* **git status**
+* **git add .**
+* **git status**
+* **git commit -m "tekweb1800016036"**
+* **git push -u origin master**
+* **git  https://github.com/johan1800016018/tekweblanjut-1800016018.git**
+* **git push --force origin master**
+
+![image](https://user-images.githubusercontent.com/62320775/79689299-0c2d3180-827e-11ea-8eaf-c9e97b376cb1.png)
+
+jika sudah ada file baru di repository anda seperti gambar diatas, itu menandakan bahwa anda berhasil mengupload project anda ke github. 
+
+ note : perlu diketahui dalam memasukan kode harus sesuai dengan bahasa pemrograman, karena sensitif terhadap karakter huruf. saya mendapat banyak kendla dalam membuat project tersebut, tetapi saya tidak menuliskannya di sini karena setiap programer mempunyai karakter yang berbeda dengan karakter berbeda pastinya akan menemukan kesalahan yang berbeda. kuncinya jangan menyerah jika ada error cari solusi dengan keunikannya anda.
+
 
 
 
